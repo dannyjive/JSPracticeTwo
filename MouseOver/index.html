@@ -1,0 +1,190 @@
+<!--
+  ============================================
+  📋 DESIGN TECHNOLOGIST — LIVE CODE EXERCISE
+  ============================================
+
+  Time: ~15 minutes
+  Ask clarifying questions anytime.
+  Talk through your thinking as you work.
+
+  This is vanilla HTML/CSS/JS — we're evaluating
+  your problem-solving approach, design sense,
+  and interaction quality. Not framework knowledge.
+
+  ============================================
+  TODO 1: FIX THE BUG (~5 min)
+  ============================================
+
+  The star rating component renders and you can
+  click stars — but the fill logic is broken.
+
+  When you click star 3, only star 3 fills.
+  It should fill stars 1, 2, AND 3.
+
+  Find and fix the bug.
+
+  ============================================
+  TODO 2: ADD A FEATURE (~10 min)
+  ============================================
+
+  Add hover preview — when the user hovers over
+  a star, show what the rating WOULD be before
+  they click.
+
+  - Stars should visually preview on hover
+  - The preview should clear when the mouse leaves
+  - The committed rating should remain unchanged
+    until they actually click
+  - Make it feel polished (transitions, visual
+    distinction between "previewing" and "set")
+
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design Technologist Live Code</title>
+    <style>
+        :root {
+            --color-primary: #0f1b2d;
+            --color-accent: #2563eb;
+            --color-surface: #ffffff;
+            --color-muted: #64748b;
+            --color-border: #e2e8f0;
+            --color-star: #facc15;
+            --color-star-empty: #e2e8f0;
+            --radius: 8px;
+            --transition: 0.2s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: #f8fafc;
+            color: var(--color-primary);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .rating-container {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius);
+            padding: 2rem 3rem;
+            text-align: center;
+        }
+
+        .rating-container h2 {
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            color: var(--color-primary);
+        }
+
+        .stars {
+            display: inline-flex;
+            gap: 0.25rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .star {
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--color-star-empty);
+            background: none;
+            border: none;
+            padding: 0.125rem;
+            line-height: 1;
+            transition: color var(--transition), transform var(--transition);
+        }
+
+        .star:hover {}
+
+        .star.filled {
+            color: var(--color-star);
+        }
+
+        .rating-text {
+            font-size: 0.85rem;
+            color: var(--color-muted);
+            min-height: 1.25rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="rating-container">
+        <h2>Rate this course</h2>
+        <div class="stars" id="stars"></div>
+        <p class="rating-text" id="rating-text">Select a rating</p>
+    </div>
+
+    <script>
+        // ============================================
+        // STAR RATING COMPONENT (has a bug — see TODO 1)
+        // ============================================
+
+        const starsContainer = document.getElementById("stars");
+        const ratingText = document.getElementById("rating-text");
+        const totalStars = 5;
+        let currentRating = 0;
+        const hoverRating = 0;
+
+        // Create star buttons
+        for (let i = 1; i <= totalStars; i++) {
+            const star = document.createElement("button");
+            star.className = "star";
+            star.textContent = "★";
+            star.dataset.value = i;
+
+            star.addEventListener("click", () => {
+                currentRating = i;
+                updateStars();
+            });
+
+            star.addEventListener("mouseenter", () => {
+                hoverRating = i;
+                updateStars();
+            })
+
+            star.addEventListener("mouseleave", () => {
+                hoverRating = 0;
+                updateStars();
+            })
+
+            starsContainer.appendChild(star);
+        }
+
+        function updateStars() {
+            const activeRating = hoverRating || currentRating;
+
+            const stars = starsContainer.querySelectorAll(".star");
+
+            stars.forEach(star => {
+                const value = parseInt(star.dataset.value);
+                // BUG: This only fills the exact star clicked
+                if (value <= activeRating) {
+                    star.classList.add("filled");
+                } else {
+                    star.classList.remove("filled");
+                }
+            });
+
+            ratingText.textContent = currentRating
+                ? `${currentRating} out of ${totalStars}`
+                : "Select a rating";
+        }
+    </script>
+</body>
+
+</html>
